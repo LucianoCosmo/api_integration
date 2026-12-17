@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Integração Empresarial</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <div>
+            <h1>Central de Integrações</h1>
+            <p>Monitoramento de dados da API</p>
+        </div>
+
+        <span id="status">Aguardando conexão</span>
+    </header>
+
+    <main>
+
+        <!-- Indicadores do dashboard -->
+        <section class="stats">
+
+            <div class="card">
+                <h3>Total de registros</h3>
+                <strong id="total">0</strong>
+            </div>
+
+            <div class="card">
+                <h3>Status da integração</h3>
+                <strong id="integration">-</strong>
+            </div>
+
+            <div class="card">
+                <h3>Fonte dos dados</h3>
+                <strong>JSONPlaceholder</strong>
+            </div>
+
+        </section>
+
+        <!-- Área principal -->
+        <section class="content">
+
+            <div class="section-header">
+                <div>
+                    <h2>Registros recebidos</h2>
+                    <p>Dados sincronizados através da API REST</p>
+                </div>
+
+                <button onclick="APIConsult()">
+                    Sincronizar
+                </button>
+            </div>
+
+            <!-- Pesquisa por usuário -->
+            <div class="search-filter">
+
+                <input
+                    type="number"
+                    id="userId"
+                    placeholder="Digite o ID do usuário"
+                    min="1"
+                    max="10"
+                    aria-label="ID do usuário"
+                >
+
+                <button onclick="APIConsult()">
+                    Pesquisar
+                </button>
+
+            </div>
+
+            <!-- Registros recebidos da API -->
+            <div id="posts" class="posts">
+                <p>Carregando dados...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="./js/script.js"></script>
+
+</body>
+</html>
